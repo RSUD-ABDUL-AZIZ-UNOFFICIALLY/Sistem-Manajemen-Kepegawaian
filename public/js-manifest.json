@@ -1,6 +1,7 @@
 {
   "/asset/js/simrs.js": "/asset/src/js/simrs.v3.4.0.min.js",
   "/asset/js/passkey.js": "/asset/src/js/passkey.v3.4.0.min.js",
+  "/asset/js/admin/cuti.js": "/asset/src/js/admin/cuti.v3.4.0.min.js",
   "/asset/js/admin/data_pegawai.js": "/asset/src/js/admin/data_pegawai.v3.4.0.min.js",
   "/asset/js/admin/doc2.js": "/asset/src/js/admin/doc2.v3.4.0.min.js",
   "/asset/js/admin/helpdesk.js": "/asset/src/js/admin/helpdesk.v3.4.0.min.js",
