@@ -3,6 +3,7 @@ const { default: axios } = require('axios');
 const jwt = require("jsonwebtoken");
 const secretKey = process.env.SECRET_WA;
 const { User, Access, Otp } = require('../models');
+const { verifyToken } = require("../helper/token");
 const payload = {
     gid: "Server Side",
 };
@@ -111,26 +112,32 @@ module.exports = {
                     data: null
                 });
             }
-            let checkOtp = await Otp.findOne({
-                where: {
-                    token: body.otp,
-                    wa: body.phone,
-                },
-            });
-            if (!checkOtp) {
-                return res.status(401).json({
-                    error: true,
-                    message: "Invalid OTP",
+            let cekOTP = verifyToken(body.otp, body.phone);
+            if (!cekOTP) {
+                let checkOtp = await Otp.findOne({
+                    where: {
+                        token: body.otp,
+                        wa: body.phone,
+                    },
                 });
-            }
-            let now = new Date();
-            let createdAt = new Date(checkOtp.createdAt); // Ganti dengan nilai yang sesuai dari createdAt
-            let diff = (now.getTime() - createdAt.getTime()) / 1000; // Menghitung selisih waktu dalam detik
-            if (diff > 300) {
-                return res.status(401).json({
-                    error: true,
-                    message: "OTP kedaluwarsa silahkan klik Minta OTP",
-                });
+                if (!checkOtp) {
+                    await t.rollback();
+                    return res.status(401).json({
+                        error: true,
+                        message: "Invalid OTP",
+                    });
+                }
+                // waktu sekarang + 5 menit
+                let now = new Date();
+                let createdAt = new Date(checkOtp.createdAt); // Ganti dengan nilai yang sesuai dari createdAt
+                let diff = (now.getTime() - createdAt.getTime()) / 1000; // Menghitung selisih waktu dalam detik
+                if (diff > 300) {
+                    await t.rollback();
+                    return res.status(401).json({
+                        error: true,
+                        message: "OTP kedaluwarsa silahkan klik Minta OTP",
+                    });
+                }
             }
             let akses = await Access.findAll({
                 where: {
