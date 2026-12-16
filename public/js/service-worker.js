@@ -1,6 +1,6 @@
 // service-worker.js
-const CACHE_NAME = 'simpeg-cache-v3.4.0';
-const DYNAMIC_CACHE = 'simpeg-dynamic-v3.4.0';
+const CACHE_NAME = 'simpeg-cache-v3.4.1';
+const DYNAMIC_CACHE = 'simpeg-dynamic-v3.4.1';
 
 // Daftar file statis yang harus ada di cache sejak awal (Pre-caching)
 const ASSETS_TO_CACHE = [
