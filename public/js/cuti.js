@@ -62,7 +62,7 @@ $("#jnsCuti").change(async function () {
     $("#totalReservation").val("1");
 
     if ("Cuti Sakit" == e.type_cuti || "Cuti Melahirkan" == e.type_cuti || "Cuti Alasan Penting" == e.type_cuti) {
-        a = moment().subtract(1, "weeks").startOf("day");
+        a = moment().subtract(4, "weeks").startOf("day");
         $("#lampiran").empty();
         $("#lampiran").append(`
             <label class="label" for="inputSuratCuti">
@@ -72,7 +72,7 @@ $("#jnsCuti").change(async function () {
             <input type="file" class="file-input file-input-bordered w-full hover:border-primary focus:border-primary transition-colors" id="inputSuratCuti" name="inputSuratCuti" accept="image/png, image/jpeg, application/pdf">
         `);
     } else {
-        a = moment().subtract(1, "days").startOf("day");
+        a = moment().subtract(90, "days").startOf("day");
         $("#lampiran").empty();
     }
 
