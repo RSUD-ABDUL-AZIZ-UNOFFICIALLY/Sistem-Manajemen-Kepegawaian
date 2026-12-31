@@ -1368,7 +1368,7 @@ module.exports = {
             error: true,
             message: "Opps",
             icon: "warning",
-            data: "Kouta cuti " + getJenisCuti.type_cuti + " maksimal " + getJenisCuti.max + " hari",
+            data: "Cuti " + getJenisCuti.type_cuti + " hanya dapat di ambil maksimal " + getJenisCuti.max + " hari",
           });
         }
       } else if ((getLeagerCuti.sisa_cuti - body.jumlah) < 0) {
@@ -1447,12 +1447,15 @@ module.exports = {
 Yth. ${jnsKelBoss} ${Boss.atasanLangsung.nama},
       
 Saat ini pegawai dengan : 
-Nama       : ${decoded.nama}
-NIK        : ${decoded.id} 
-Jenis Cuti : ${getJenisCuti.type_cuti}
-Tanggal    : ${body.mulai} s/d ${body.samapi} (${body.jumlah} hari). 
-Lampiran   : ${urlLampiran}      
-Untuk memberikan persetujuan atau penolakan terhadap pengajuan cuti diatas, silakan akses aplikasi SIMPEG. 
+Nama              : ${decoded.nama}
+NIK               : ${decoded.id} 
+Jenis Cuti        : ${getJenisCuti.type_cuti}
+Tanggal           : ${body.mulai} s/d ${body.samapi} (${body.jumlah} hari). 
+Keterangan        : ${body.keterangan}
+Alamat Selama Cuti: ${body.alamat}
+Lampiran          : ${urlLampiran}      
+Untuk memberikan persetujuan atau penolakan terhadap pengajuan cuti diatas, silakan akses aplikasi SIMPEG.
+https://simpeg.spairum.my.id/aprovecuti 
 Terima kasih atas perhatiannya.`;
       let data = JSON.stringify({
         message: pesan,
@@ -1591,11 +1594,14 @@ Lampiran          : ${urlLampiran}`
 Kepada yang terhormat ${jnsKelBoss} ${Boss.atasanLangsung.nama},
             
 Saat ini pegawai dengan : 
-Nama : ${nama}
-NIK : ${nik} 
-Jenis Cuti : ${getJenisCuti.type_cuti}
-Tanggal : ${mulai} s/d ${samapi} (${jumlah} hari). 
-Lampiran   : ${urlLampiran}   
+Nama              : ${nama}
+NIK               : ${nik} 
+Jenis Cuti        : ${getJenisCuti.type_cuti}
+Tanggal           : ${mulai} s/d ${samapi} (${jumlah} hari). 
+Keterangan        : ${body.keterangan}
+Alamat Selama Cuti: ${body.alamat}
+Lampiran          : ${urlLampiran}   
+
 Untuk memberikan persetujuan atau penolakan terhadap pengajuan cuti diatas, silakan akses aplikasi SIMPEG. 
 Terima kasih atas perhatiannya.`;
       let data = JSON.stringify({
@@ -1603,12 +1609,13 @@ Terima kasih atas perhatiannya.`;
         telp: Boss.atasanLangsung.wa
       });
       let pesanGrub = `*Pemberitahuan Cuti Pegawai (BACKDATE)*
-Nama : ${nama}
-NIK : ${nik}
-Bidang : ${departemen} 
-Jenis Cuti : ${getJenisCuti.type_cuti}
-Tanggal : ${mulai} s/d ${samapi} (${jumlah} hari)
-Lampiran   : ${urlLampiran}`
+Nama              : ${nama}
+NIK               : ${nik}
+Bidang            : ${departemen} 
+Jenis Cuti        : ${getJenisCuti.type_cuti}
+Tanggal           : ${mulai} s/d ${samapi} (${jumlah} hari)
+Alamat Selama Cuti: ${body.alamat}
+Lampiran          : ${urlLampiran}`
 
       let dataGrub = JSON.stringify({
         message: pesanGrub,

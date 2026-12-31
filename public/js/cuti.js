@@ -78,7 +78,7 @@ $("#jnsCuti").change(async function () {
 
     $("#reservation").daterangepicker({
         minDate: a,
-        maxDate: moment("2026-12-31", "YYYY-MM-DD"),
+        maxDate: moment("2027-12-31", "YYYY-MM-DD"),
         singleDatePicker: false,
         autoApply: false,
         autoUpdateInput: true,
