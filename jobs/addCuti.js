@@ -127,12 +127,13 @@ const { Op, where } = require("sequelize");
 
 
 
+
 async function findUsersSisaCuti(sesi) {
     sesions = parseInt(sesi)
     let users = await User.findAll({
         where: {
             status: 'PPPK',
-            nik: "6172022108920001",
+            // nik: "6172022108920001",
             dep: {
                 [Op.not]: [47, 57]
             }
@@ -187,7 +188,7 @@ async function findUsersSisaCuti(sesi) {
 
 }
 
-findUsersSisaCuti('2025');
+findUsersSisaCuti('2026');
 async function addRekapCuti(nik, jumlah, tahun, type) {
     let t = await sequelize.transaction();
     let zerodate = new Date(8.64e15).toString()
