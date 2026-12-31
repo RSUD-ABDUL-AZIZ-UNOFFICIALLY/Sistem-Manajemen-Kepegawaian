@@ -72,7 +72,7 @@ $("#jnsCuti").change(async function () {
             <input type="file" class="file-input file-input-bordered w-full hover:border-primary focus:border-primary transition-colors" id="inputSuratCuti" name="inputSuratCuti" accept="image/png, image/jpeg, application/pdf">
         `);
     } else {
-        a = moment().subtract(90, "days").startOf("day");
+        a = moment().subtract(6, "days").startOf("day");
         $("#lampiran").empty();
     }
 
