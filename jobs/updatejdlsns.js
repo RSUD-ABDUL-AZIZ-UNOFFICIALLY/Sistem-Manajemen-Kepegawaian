@@ -66,16 +66,24 @@ async function cekCutiAcc(periode, year) {
         for (let d = new Date(mulai); d <= sampai; d.setDate(d.getDate() + 1)) {
             const tanggal = d.toISOString().split('T')[0];
             console.log(tanggal);
-        
-            let update = await Jdldns.update({
-                typeDns: typeCT + "-" + account.dep,
-            }, {
+            let isExsis = await Jdldns.findOne({
                 where: {
                     nik: account.nik,
                     date: tanggal
                 }
             })
-            console.log(update)
+            if (isExsis) {
+                let update = await Jdldns.update({
+                    typeDns: typeCT + "-" + account.dep,
+                }, {
+                    where: {
+                        nik: account.nik,
+                        date: tanggal
+                    }
+                })
+                console.log(update)
+            }
+
         }
     }
 
